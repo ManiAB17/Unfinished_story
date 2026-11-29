@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Sonia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --blush:#fff3f6; --pink:#fbdce5; --petal:#f4a9bd; --rose:#c9456f; --wine:#5b2338; --soft:#9a6577; --gold:#b98a5e;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --script:"Pinyon Script", "Snell Roundhand", cursive;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; color:var(--wine); font-family:var(--serif); -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 0%, #ffe3ec 0%, transparent 70%),
+    radial-gradient(ellipse 70% 45% at 90% 100%, #f9cfdc 0%, transparent 70%),
+    linear-gradient(180deg,var(--blush),var(--pink));
+  background-attachment:fixed; overflow-x:hidden;
+}
+/* falling petals + hearts */
+.fall{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.petal{position:absolute;top:-8vh;width:14px;height:18px;border-radius:80% 0 80% 0;
+  background:linear-gradient(135deg,#fbc4d3,#e87a9b);opacity:.85;
+  animation:drift linear infinite, spin ease-in-out infinite alternate}
+.heart-f{position:absolute;top:-8vh;color:var(--rose);opacity:.55;animation:drift linear infinite, sway ease-in-out infinite alternate}
+@keyframes drift{to{top:108vh}}
+@keyframes spin{from{transform:rotate(-40deg) translateX(-18px) rotateY(0)}to{transform:rotate(60deg) translateX(26px) rotateY(180deg)}}
+@keyframes sway{from{transform:translateX(-16px) rotate(-14deg)}to{transform:translateX(18px) rotate(14deg)}}
+
+.thread{position:fixed;left:50%;top:0;bottom:0;width:1px;z-index:0;pointer-events:none}
+.thread b{position:absolute;inset:0;background:linear-gradient(var(--petal),var(--rose));transform-origin:top;transform:scaleY(0);opacity:.45}
+
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
+.hero p{margin:0}
+.hero .hb{font-family:var(--script);font-size:clamp(2.4rem,9vw,4.4rem);color:var(--rose);line-height:1.1}
+.hero h1{margin:.05em 0 0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800;font-size:clamp(4.6rem,24vw,14rem);line-height:1.05;letter-spacing:-.01em;padding:0 .1em .08em;
+  color:var(--rose);background:linear-gradient(120deg,#8f2547 0%,#c9456f 45%,#e8789a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 8px 22px rgba(201,69,111,.28))}
+.hero .to{margin-top:1.6rem;font-style:italic;font-size:clamp(1.1rem,3.4vw,1.45rem);color:var(--soft)}
+.hero .scroll{margin-top:2.5rem;font-style:italic;color:var(--soft)}
+.hero .scroll::after{content:"";display:block;width:1px;height:48px;margin:.8rem auto 0;background:linear-gradient(var(--rose),transparent)}
+.hero > *{opacity:0;animation:in 1.6s ease forwards}
+.hero h1{animation-delay:.6s}.hero .to{animation-delay:1.5s}.hero .scroll{animation-delay:2.1s}
+@keyframes in{to{opacity:1}}
+
+.letter{max-width:36rem;margin:4vh auto 0;padding:0 1.4rem 8vh}
+.letter .paper{background:rgba(255,255,255,.55);border:1px solid rgba(201,69,111,.15);border-radius:28px;
+  padding:clamp(1.8rem,6vw,3.6rem) clamp(1.4rem,6vw,3.2rem) 1rem;box-shadow:0 20px 60px rgba(201,69,111,.14);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.letter p{margin:0 0 2.2em;font-size:clamp(1.3rem,4.4vw,1.6rem);line-height:1.65;text-wrap:pretty;opacity:.3;transition:opacity .9s ease}
+.letter p.on{opacity:1}
+.letter p.lead{font-style:italic;color:var(--rose)}
+.letter p.quiet{font-style:italic;color:var(--soft)}
+
+.finale{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 1.6rem}
+.finale .thanks{font-size:clamp(1.7rem,6vw,2.5rem);font-weight:500;line-height:1.35;max-width:22ch;margin:0 0 2.6rem}
+.finale .sign{font-family:var(--script);font-size:clamp(2.6rem,11vw,5rem);line-height:1.2;color:var(--rose);margin:0}
+.heart{display:inline-block;margin-top:2rem;font-size:2.2rem;animation:beat 2.8s ease-in-out infinite;filter:drop-shadow(0 0 14px rgba(233,100,140,.5))}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.15)}24%{transform:scale(1)}}
+.finale .thanks,.finale .sign,.finale .heart{opacity:0;transition:opacity 1.4s ease}
+.finale.on .thanks{opacity:1}.finale.on .sign{opacity:1;transition-delay:1s}.finale.on .heart{opacity:1;transition-delay:2s}
+
+@media (prefers-reduced-motion:reduce){
+  .fall{display:none}.heart{animation:none}
+  .hero > *{animation:none;opacity:1}
+  .letter p,.finale .thanks,.finale .sign,.finale .heart{opacity:1;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="fall" id="fall" aria-hidden="true"></div>
+<div class="thread" aria-hidden="true"><b id="thread"></b></div>
+
+<main>
+  <section class="hero">
+    <p class="hb">Happy Birthday</p>
+    <h1>Sonia</h1>
+    <p class="to">To the girl who once meant more than words could explain</p>
+    <p class="scroll">read on</p>
+  </section>
+
+  <section class="letter">
+    <div class="paper">
+      <p class="lead">Happy Birthday to the girl who once meant more to me than words could ever explain. ❤️</p>
+      <p>You were never just a person in my life. You were someone who taught me how to live, how to understand things, how to face situations, and how to become stronger when life felt difficult.</p>
+      <p>There was a time when your presence gave me reasons to smile, and your words gave me the strength to keep going. Maybe you never realised how much you changed me, but a part of the person I am today was shaped by the lessons I learned through you.</p>
+      <p class="quiet">Life had its own plans. Our paths became different, and our story remained unfinished. I may no longer be a part of your world, but I’ll always be grateful that, at one point, our paths crossed.</p>
+      <p>Today, I don’t wish for anything from you. I just wish you a life filled with genuine happiness, peaceful nights, beautiful surprises, endless success, and all the love your heart deserves.</p>
+      <p class="lead">May you never lose that beautiful smile. May every dream you’ve ever held close become reality.</p>
+      <p class="quiet">Some people leave our lives but leave behind lessons, memories, and feelings that time cannot simply erase.</p>
+    </div>
+  </section>
+
+  <section class="finale" id="finale">
+    <p class="thanks">Thank you for being a beautiful part of my story.</p>
+    <p class="sign">Happy Birthday, My Unfinished Story.</p>
+    <span class="heart" role="img" aria-label="red heart">❤️</span>
+  </section>
+</main>
+
+<script>
+(function(){
+  var f=document.getElementById('fall'),h='',i,r=Math.random;
+  for(i=0;i<26;i++){
+    var s=(0.7+r()*0.9).toFixed(2);
+    h+='<span class="petal" style="left:'+(r()*100).toFixed(1)+'%;transform-origin:center;scale:'+s+';animation-duration:'+(11+r()*10).toFixed(1)+'s,'+(3+r()*3).toFixed(1)+'s;animation-delay:-'+(r()*20).toFixed(1)+'s,-'+(r()*5).toFixed(1)+'s"></span>';
+  }
+  var hs=['♥','❤','♡'];
+  for(i=0;i<14;i++){
+    h+='<span class="heart-f" style="left:'+(r()*100).toFixed(1)+'%;font-size:'+(12+r()*18).toFixed(0)+'px;animation-duration:'+(13+r()*10).toFixed(1)+'s,'+(3+r()*3).toFixed(1)+'s;animation-delay:-'+(r()*22).toFixed(1)+'s,-'+(r()*5).toFixed(1)+'s">'+hs[i%3]+'</span>';
+  }
+  f.innerHTML=h;
+
+  var ps=[].slice.call(document.querySelectorAll('.letter p')),fin=document.getElementById('finale'),th=document.getElementById('thread');
+  function update(){
+    var mid=window.innerHeight*0.7;
+    ps.forEach(function(p){var b=p.getBoundingClientRect();if(b.top<mid&&b.bottom>0)p.classList.add('on')});
+    if(fin.getBoundingClientRect().top<window.innerHeight*0.5)fin.classList.add('on');
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,window.scrollY/max):0;
+    th.style.transform='scaleY('+(p*0.92).toFixed(3)+')';
+  }
+  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+})();
+</script>
+</body>
+</html>
